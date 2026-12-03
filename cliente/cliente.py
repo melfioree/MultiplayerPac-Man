@@ -19,7 +19,7 @@ class Conexao:
 
     def __init__(self):
         self.sock = None
-        self.lock = threading.Lock()
+        self.lock = threading.Lock() #mutex: uma trava para que duas thereads não escrevam em uma mesma lista
         self.ultimas = {}      
         self.eventos = []
         self.encerrada = False
@@ -35,11 +35,11 @@ class Conexao:
             arquivo = self.sock.makefile("r", encoding="utf-8")
             for linha in arquivo:
                 try:
-                    msg = json.loads(linha)
+                    msg = json.loads(linha) # transforma a linha JSON recebida em um dicionário python
                 except json.JSONDecodeError:
                     continue
                 tipo = msg.get("tipo")
-                with self.lock:
+                with self.lock: #trava o acesso enquanto atualiza os dados
                     self.ultimas[tipo] = msg
                     if tipo == "rodada":
                         self.ultimas.pop("estado", None)  
@@ -52,7 +52,6 @@ class Conexao:
                 self.encerrada = True
 
     def coletar(self):
-        """Devolve (eventos novos, último estado, conexão encerrada?) de forma atômica."""
         with self.lock:
             eventos, self.eventos = self.eventos, []
             return eventos, self.ultimas.get("estado"), self.encerrada

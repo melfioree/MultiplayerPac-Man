@@ -104,6 +104,17 @@ def desenhar_jogo_provisorio(tela, estado, meu_id):
     texto(tela, fonte, linha1, BRANCO, topleft=(12, 8))
     texto(tela, fonte, linha2, CINZA, topleft=(12, 32))
 
+def desenhar_hud(tela, estado, meu_id):
+    """Barra de cima: rodada, papel, tempo restante e pastilhas (uma linha só)."""
+    global _fonte_jogo
+    if _fonte_jogo is None:
+        _fonte_jogo = pygame.font.Font(None, 26)
+    papeis = estado.get("papeis") or {}
+    linha = (f"Rodada {estado.get('rodada')}  |  Você: {nome_papel(papeis, meu_id)}  |  "
+             f"Tempo: {int(estado['tempo'])}s  |  Pastilhas: {len(estado['pastilhas'])}")
+    texto(tela, _fonte_jogo, linha, BRANCO, topleft=(12, 3))
+    
+
 
 def _desenhar_mapa_com_estado(tela, ctx, estado):
     completo = estado_completo(ctx, estado)
@@ -112,6 +123,8 @@ def _desenhar_mapa_com_estado(tela, ctx, estado):
     except ImportError:
         desenhar_jogo = desenhar_jogo_provisorio
     desenhar_jogo(tela, completo, ctx["meu_id"])
+    if desenhar_jogo is not desenhar_jogo_provisorio:
+        desenhar_hud(tela, completo, ctx["meu_id"])
 
 
 def desenhar_inicial(tela, f, ctx):
