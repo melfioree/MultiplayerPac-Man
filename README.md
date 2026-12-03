@@ -15,17 +15,26 @@ MultiplayerPac-Man/
 ├── server/
 │   ├── server.py          # conexões, threads, loop de ticks, rodadas e partida
 │   ├── regras.py          # regras do jogo em funções puras, sem rede
-│   └── mapaExemplo.txt    # mapa 19 x 11
+│   ├── mapa.txt           # mapa usado na partida
+│   └── mapaExemplo.txt    # mapa de exemplo
 ├── cliente/
 │   ├── cliente.py         # conexão, thread de escuta e loop do pygame
-│   └── telas.py           # telas: inicial, espera, contagem, jogo, fim de rodada e final
+│   ├── desenho.py         # renderização do jogo usando imagens
+│   ├── telas.py           # telas: inicial, espera, contagem e resultados
+│   └── assets/
+│       ├── chao.png
+│       ├── fantasma.png
+│       ├── pacman.png
+│       ├── parede.png
+│       └── pastilha.png
 ├── testes/
+│   ├── bot.py             # lógica dos bots de teste
 │   ├── test_regras.py     # testes automáticos das regras
 │   ├── simulacao.py       # simulação offline para balancear o jogo
 │   ├── clienteTeste.py    # cliente de texto para testar o servidor
 │   └── medirEstados.py    # mede quantos estados por segundo o servidor envia
-├── docs/
-│   └── demonstracao.png      # captura de tela do jogo
+├── .gitignore
+├── LICENSE
 ├── requirements.txt
 └── README.md
 ```
