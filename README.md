@@ -7,7 +7,7 @@ Prof. **Bruno Tardiole Kuehne**. Jogo de pega-pega para 2 jogadores, cada um em 
 todas as pastilhas do mapa, e o outro é o Fantasma, que tenta pegá-lo. Aplica conceitos de sistemas distribuídos, como
 comunicação por sockets TCP, servidor autoritativo, concorrência com threads e protocolo de mensagens.
 
-![Pac-Man](docs/Captura%de%tela%2026-12-10%221806.png)
+![Pac-Man](imagens/Captura%20de%20tela%202026-12-10%20221806.png)
 
 ## Estrutura
 
